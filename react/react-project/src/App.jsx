@@ -1,4 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
@@ -85,6 +87,8 @@ function App() {
           />
           <Route path="/cricket" element={<CricketPage />} />
         </Routes>
+
+        <ToastContainer position="top-right" autoClose={3000} />
       </div>
     </Router>
   );

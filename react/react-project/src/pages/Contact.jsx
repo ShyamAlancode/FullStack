@@ -1,125 +1,87 @@
-import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { toast } from "react-toastify";
 import "./Contact.css";
 
+const contactSchema = z.object({
+  username: z
+    .string()
+    .trim()
+    .min(1, "Username is required")
+    .min(3, "Username must be at least 3 characters"),
+  email: z
+    .string()
+    .trim()
+    .min(1, "Email is required")
+    .email("Enter a valid email address"),
+  phone: z
+    .string()
+    .trim()
+    .min(1, "Phone number is required")
+    .regex(/^[0-9]{10}$/, "Enter a valid 10-digit phone number"),
+});
+
 function Contact() {
-  const [formData, setFormData] = useState({
-    username: "",
-    email: "",
-    phone: "",
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(contactSchema),
   });
 
-  const [errors, setErrors] = useState({});
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-    setErrors({
-      ...errors,
-      [e.target.name]: "",
-    });
-  };
-
-  const validate = () => {
-    const newErrors = {};
-
-    if (!formData.username.trim()) {
-      newErrors.username = "Username is required";
-    } else if (formData.username.length < 3) {
-      newErrors.username = "Username must be at least 3 characters";
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
-    } else if (!emailRegex.test(formData.email)) {
-      newErrors.email = "Enter a valid email address";
-    }
-
-    const phoneRegex = /^[0-9]{10}$/;
-    if (!formData.phone.trim()) {
-      newErrors.phone = "Phone number is required";
-    } else if (!phoneRegex.test(formData.phone)) {
-      newErrors.phone = "Enter a valid 10-digit phone number";
-    }
-
-    return newErrors;
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const validationErrors = validate();
-
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      setSubmitted(false);
-    } else {
-      setErrors({});
-      setSubmitted(true);
-      setFormData({ username: "", email: "", phone: "" });
-    }
+  const onSubmit = (data) => {
+    console.log("Valid Form Data:", data);
+    toast.success("Form is submitted!");
+    reset();
   };
 
   return (
     <div className="contact-container">
       <h2>Contact Us</h2>
 
-      {submitted && (
-        <div className="success-message">Form is submitted</div>
-      )}
-
-      <form onSubmit={handleSubmit} noValidate>
-        {/* Username */}
+      <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="form-group">
           <label>Username</label>
           <input
             type="text"
-            name="username"
             placeholder="Enter your name"
-            value={formData.username}
-            onChange={handleChange}
             className={errors.username ? "input-error" : ""}
+            {...register("username")}
           />
           {errors.username && (
-            <span className="error-text">{errors.username}</span>
+            <span className="error-text">{errors.username.message}</span>
           )}
         </div>
 
-        {/* Email */}
         <div className="form-group">
           <label>Email</label>
           <input
             type="email"
-            name="email"
             placeholder="name@example.com"
-            value={formData.email}
-            onChange={handleChange}
             className={errors.email ? "input-error" : ""}
+            {...register("email")}
           />
           {errors.email && (
-            <span className="error-text">{errors.email}</span>
+            <span className="error-text">{errors.email.message}</span>
           )}
         </div>
 
-        {/* Phone */}
         <div className="form-group">
           <label>Phone Number</label>
           <input
             type="tel"
-            name="phone"
             placeholder="10-digit mobile number"
-            value={formData.phone}
-            onChange={handleChange}
             className={errors.phone ? "input-error" : ""}
+            {...register("phone")}
           />
           {errors.phone && (
-            <span className="error-text">{errors.phone}</span>
+            <span className="error-text">{errors.phone.message}</span>
           )}
         </div>
 
-        {/* Submit Button */}
         <button type="submit" className="submit-btn">
           Submit
         </button>
