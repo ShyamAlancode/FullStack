@@ -1,10 +1,14 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/user.model");
 
-// Check the JWT cookie before allowing access to a protected route.
+// Verify JWT from Authorization Bearer header or HTTP-only cookie.
 const protect = async (req, res, next) => {
   try {
-    const token = req.cookies.token;
+    const authHeader = req.headers.authorization;
+    const bearerToken = authHeader && authHeader.startsWith("Bearer ")
+      ? authHeader.split(" ")[1]
+      : null;
+    const token = bearerToken || req.cookies.token;
 
     if (!token) {
       return res.status(401).json({ success: false, message: "Please log in first" });
