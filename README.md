@@ -1,6 +1,6 @@
 # Full Stack Class Notes
 
-Practice projects from my full stack training, organized by tech (**6 projects total**).
+Practice projects from my full stack training, organized by tech (**9 projects total**).
 
 ## Projects & Exact Commands to Run
 
@@ -28,3 +28,14 @@ Practice projects from my full stack training, organized by tech (**6 projects t
    ```cmd
    cd react\react-project && npm install && npm run dev
    ```
+7. **nodejs**
+   ```cmd
+   cd nodejs && npm install && node app.js
+   ```
+8. **Auth/auth-backend**
+   ```cmd
+   cd Auth\auth-backend && npm install && node server.js
+   ```
+9. **student_project**
+   - Backend: `cd student_project\node-crud-demo && npm install && node src\server.js`
+   - Frontend: `cd student_project\frontend && npm install && npm run dev`
