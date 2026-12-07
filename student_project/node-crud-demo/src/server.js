@@ -6,6 +6,7 @@ const cors = require("cors");
 
 const connectDB = require("./config/db");
 const studentRoutes = require("./routes/student.routes");
+const chatRoutes = require("./routes/chat.routes");
 const { requestLogger } = require("./middlewares/logger.middleware");
 const { error_handler } = require("./middlewares/error_handler.middleware");
 
@@ -31,6 +32,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/students", studentRoutes);
+app.use("/api/chat", chatRoutes);
 
 app.use((req, res) => {
   res.status(404).json({

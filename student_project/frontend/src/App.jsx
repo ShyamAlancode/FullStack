@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { get_students } from "./services/student_api";
+import Chatbot from "./components/Chatbot";
 
 function App() {
   const [students, setStudents] = useState([]);
@@ -27,6 +28,7 @@ function App() {
           {s.image?.url && <img src={s.image.url} alt={s.name} width={120} />}
         </div>
       ))}
+      <Chatbot />
     </div>
   );
 }
